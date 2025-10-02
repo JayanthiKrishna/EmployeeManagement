@@ -1,0 +1,200 @@
+﻿@* @model EmployeeManagement.Models.Login;
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5fffa;
+            height: 100vh;
+            background-image: url('https://wallpapercave.com/wp/wp9764014.jpg');
+            background-size: cover; /* Ensures the image covers the entire background */
+            background-position: center; /* Centers the image */
+            background-repeat: no-repeat; /* Prevents tiling */
+    }
+
+        
+
+        .text-info {
+            color: #0e1516 !important;
+        }
+
+        #login .container #login-row #login-column #login-box {
+            margin-top: 120px;
+            max-width: 400px;
+            height: 350px;
+            border: 1px solid #080808 ;
+            background-color: #6d9bc3;
+        }
+
+            #login .container #login-row #login-column #login-box #login-form {
+                padding: 20px;
+            }
+
+                #login .container #login-row #login-column #login-box #login-form #register-link {
+                    margin-top: -85px;
+                }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <div class="container">
+            <div id="login-row" class="row justify-content-center align-items-center">
+                <div id="login-column" class="col-md-6">
+                    <div id="login-box" class="col-md-12">
+                        @using (Html.BeginForm("Verify", "Login", FormMethod.Post))
+                        {
+                            <h3 class="text-center text-info">Login</h3>
+                                <div class="form-group">
+                                    <label for="username" class="text-info">Username:</label><br>
+                                @Html.TextBoxFor(m => m.username, new { @class = "form-control", @placeholder = "Email", @required = true })
+                                </div>
+                                <div class="form-group">
+                                    <label for="password" class="text-info">Password:</label><br>
+                                @Html.PasswordFor(m => m.password, new { @class = "form-control", @placeholder = "Password", @required = true })
+                                </div>
+                                <div class="form-group">
+                                    <label for="remember-me" class="text-info"><span>Remember me</span> <span><input id="remember-me" name="remember-me" type="checkbox"></span></label><br>
+                                    <input type="Submit" name="Submit" class="btn btn-info btn-md" value="Submit">
+                                </div>
+                        }
+                        <div style="color:red;">@ViewBag.message</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+ *@
+@model EmployeeManagement.Models.Login;
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url('https://wallpapercave.com/wp/wp9764014.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header styling */
+        .header {
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.6); /* semi-transparent overlay */
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 2.5em;
+                letter-spacing: 2px;
+                font-weight: bold;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+        /* Center the login box vertically and horizontally */
+        #login {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 100px); /* subtract header height if needed */
+        }
+
+            #login .container {
+                max-width: 600px;
+                width: 150%;
+            }
+
+            #login .col-md-12 {
+                padding: 0;
+            }
+
+            #login .col-md-6 {
+                padding: 0;
+            }
+
+        #login-box {
+            margin-top: 20px;
+            height: auto;
+            border: 1px solid #080808;
+            background-color: #6d9bc3;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .text-info {
+            color: #0e1516 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Employee Management Header -->
+    <div class="header">
+        <h1>Employee Management System</h1>
+    </div>
+
+    <!-- Login Form Container -->
+    <div id="login">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-md-6">
+                    <div id="login-box" class="col-md-12">
+                        @using (Html.BeginForm("Verify", "Login", FormMethod.Post))
+                        {
+                            <h3 class="text-center text-info mb-4">Login</h3>
+                            <div class="form-group">
+                                <label for="username" class="text-info">Username:</label>
+                                @Html.TextBoxFor(m => m.username, new { @class = "form-control", @placeholder = "Email", @required = true })
+                            </div>
+                            <div class="form-group">
+                                <label for="password" class="text-info">Password:</label>
+                                @Html.PasswordFor(m => m.password, new { @class = "form-control", @placeholder = "Password", @required = true })
+                            </div>
+                            <div class="form-group form-check">
+                                <input type="checkbox" class="form-check-input" id="remember-me" name="remember-me" />
+                                <label class="form-check-label text-info" for="remember-me">Remember me</label>
+                            </div>
+                            <div class="form-group text-center">
+                                <input type="submit" class="btn btn-info btn-md" value="Login" />
+                            </div>
+                        }
+                        <div style="color:red;">@ViewBag.message</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
